@@ -124,16 +124,23 @@ async function main() {
       }
     }
 
-    // Fracciones vigentes que el PDF de 2025 todavía no traía: van al final de su capítulo,
-    // bajo su partida si existe, y sin claves de regulación (no hay fuente para ellas).
+    // Fracciones vigentes que el PDF de 2025 todavía no traía: van en orden dentro de su
+    // subpartida (o al final de su partida), sin claves de regulación (no hay fuente para ellas).
     for (const [codigo, f] of fracciones) {
       if (codigo.slice(0, 2) !== cap.codigo || enPdf.has(codigo)) continue;
       sinRegulaciones++;
+      const sub = codigo.slice(0, 7);
       const partida = `${codigo.slice(0, 2)}.${codigo.slice(2, 4)}`;
-      const padre = nodos.findIndex((n) => n[0] === partida);
-      const pos = nodos.push([codigo, f.d, padre, f.i]) - 1;
+      const dentro = (x) => (x.c ?? '').startsWith(sub) || (x.c ?? '').replace('.', '') === partida.replace('.', '');
+      let lugar = -1;
+      filas.forEach((x, k) => {
+        if (dentro(x) && (x.t !== 'f' || x.c < codigo)) lugar = k;
+      });
+      if (lugar < 0) lugar = filas.findLastIndex((x) => x.t === 'p' && x.c <= partida);
+      const padreNodo = nodos.findLastIndex((n) => n[0] === sub) >= 0 ? nodos.findLastIndex((n) => n[0] === sub) : nodos.findIndex((n) => n[0] === partida);
+      const pos = nodos.push([codigo, f.d, padreNodo, f.i]) - 1;
       for (const [nico, texto] of f.n) if (nico !== '00') nodos.push([`${codigo}.${nico}`, texto, pos]);
-      filas.push({ t: 'f', c: codigo, d: f.d, u: f.u, i: f.i, e: f.e, r: null, n: f.n, nueva: 1 });
+      filas.splice(lugar + 1, 0, { t: 'f', c: codigo, d: f.d, u: f.u, i: f.i, e: f.e, r: null, n: f.n, nueva: 1 });
     }
 
     const total = filas.filter((x) => x.t === 'f').length;
