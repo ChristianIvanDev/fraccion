@@ -132,7 +132,7 @@ export function Ficha({ indice, fraccion, nico }: { indice: IndiceTarifa; fracci
         <div className="cifra">
           <span className="small muted">Unidad de medida</span>
           <strong>{f.u}</strong>
-          <span className="small muted">{nombreUnidad(f.u)}</span>
+          <span className="small muted">{nombreUnidad(f.u) === f.u ? 'Unidad de la TIGIE' : nombreUnidad(f.u)}</span>
         </div>
       </div>
 

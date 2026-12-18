@@ -6,7 +6,7 @@ import { escribirRuta, leerRuta } from './ruta';
 import { digitosDeCodigo, palabras, raiz } from './texto';
 
 const NODOS: Nodo[] = [
-  ['64.03', 'Calzado con suela de caucho, plástico, cuero natural o regenerado y parte superior de cuero natural.', -1],
+  ['64.03', 'Calzado con suela de caucho, plástico o cuero natural y parte superior de cuero natural.', -1],
   ['', 'Los demás calzados:', 0],
   ['6403.99', 'Los demás.', 1],
   ['6403.99.99', 'Los demás.', 2, '35'],

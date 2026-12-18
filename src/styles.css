@@ -310,6 +310,7 @@ h2 {
 
 .migas > * + *::before {
   content: '›';
+  display: inline-block;
   margin-right: 6px;
   color: var(--line-strong);
 }
@@ -342,7 +343,7 @@ h2 {
 
 .ficha .codigo-grande {
   font-size: clamp(30px, 5vw, 42px);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.06em;
 }
 
 .nico-grande {
