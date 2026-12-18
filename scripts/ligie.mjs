@@ -18,7 +18,7 @@ const ENCABEZADOS = [
   /^DE (IMP|EXP)\.$/,
 ];
 const esEncabezado = (l) => ENCABEZADOS.some((r) => r.test(l));
-const sinPuntos = (l) => l.replace(/\s*\.{4,}\s*\d*\s*$/, '').trim();
+const sinPuntos = (l) => l.replace(/(\s*\.(\s?\.)+)?\s*\d+\s*$/, '').replace(/\s*\.{2,}$/, '').trim();
 const ROMANOS = /^Secci[óÓ]n ([IVXL]+)\.?$/i;
 
 /** Títulos de secciones y capítulos desde el índice del documento. */
@@ -32,7 +32,7 @@ function leerContenido(lineas) {
     const l = lineas[i];
     if (/^Anexo/.test(l) || /^Artículo 2o/.test(l)) break;
     if (esEncabezado(l)) continue;
-    if (!/\.{4,}/.test(l) && !actual) continue;
+    if (!/\.{2,}/.test(l) && !actual) continue;
     const limpia = sinPuntos(l);
     const s = limpia.match(ROMANOS);
     const c = limpia.match(/^Capítulo (\d\d)\.?(?: (.*))?$/);
@@ -48,7 +48,7 @@ function leerContenido(lineas) {
     } else if (actual && limpia) {
       const prop = 'titulo' in actual ? 'titulo' : 't';
       actual[prop] = (actual[prop] + ' ' + limpia).trim();
-      if (/\.{4,}/.test(l)) actual = null;
+      if (/\s\d+\s*$/.test(l)) actual = null;
     }
   }
   return { secciones, capitulos };
@@ -77,7 +77,7 @@ function leerClaves(lineas) {
 const RE_PARTIDA = /^(\d\d)\.(\d\d)(?: (.*))?$/;
 const RE_SUB = /^(\d{4}\.\d\d)(?: (-*) ?(.*))?$/;
 const RE_FRACCION = /^(\d{4}\.\d\d\.\d\d)(?: (\d\d))?(?: (.*))?$/;
-const RE_GRUPO = /^(-+) (.*)$/;
+const RE_GRUPO = /^(-+)(?: (.*))?$/;
 const RE_NICO = /^\d\d [A-ZÁÉÍÓÚÑ"“(]/;
 const RE_SOLO_CLAVES = /^[A-Z][A-Z0-9_; ]*;?$|^[A-Z0-9_]{1,6}$/;
 const TASA = String.raw`(?:\d+(?:\.\d+)?|Ex\.|Prohibida|AMX \([^)]*\)|AE \([^)]*\))`;
@@ -178,7 +178,7 @@ export function analizarLigie(texto) {
     const mg = l.match(RE_GRUPO);
     if (mg) {
       fraccion = null;
-      item = { tipo: 'g', nivel: mg[1].length, texto: mg[2] };
+      item = { tipo: 'g', nivel: mg[1].length, texto: mg[2] ?? '' };
       cap.items.push(item);
       continue;
     }

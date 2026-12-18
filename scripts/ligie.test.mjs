@@ -51,6 +51,10 @@ EMB; SAD
 0101.29.99 Los demás. Pza 20 Ex. SAD; SEM
 01 Para saltos o carreras.
 99 Los demás.
+-
+Los demás
+équidos:
+0101.30 -- Asnos.
 Artículo 2o.- Las Reglas Generales`;
 
 describe('analizarLigie', () => {
@@ -70,6 +74,8 @@ describe('analizarLigie', () => {
       ['f', '0101.21.01', 0, 'FR_I FR_II EMB SAD'],
       ['s', '0101.29', 2, 'Los demás.'],
       ['f', '0101.29.99', 0, 'SAD SEM'],
+      ['g', '', 1, 'Los demás équidos:'],
+      ['s', '0101.30', 2, 'Asnos.'],
     ]);
   });
 });
