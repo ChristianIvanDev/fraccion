@@ -55,6 +55,10 @@ npm run datos
 
 `scripts/datos.mjs` descarga los dos archivos del SNICE a `.fuentes/`, lee el Excel con un lector propio de `.xlsx` (un zip con XML; `scripts/xlsx.mjs`), pasa el PDF a texto con `pdftotext` (Poppler, viene con Git para Windows) y `scripts/ligie.mjs` reconstruye la estructura: partidas, renglones de guiones, subpartidas y la columna REG/PROG de cada fracción, uniendo los renglones que el PDF corta y descartando los encabezados de página. Al final verifica que todas las fracciones del Excel quedaron en algún capítulo y que cada clave tiene su descripción. Para una edición nueva basta cambiar los nombres de archivo y las fechas en `FUENTES`.
 
+## Descargo de responsabilidad
+
+Fracción es una consulta informativa; no es asesoría aduanera ni clasifica mercancías. Los datos pueden tener errores o no reflejar la última publicación. Lo que obliga es lo publicado en el Diario Oficial de la Federación; confirma siempre ahí o con tu agente aduanal. Se usa bajo tu responsabilidad, tal cual y sin garantía. La página pide aceptar este aviso antes de usarla.
+
 ## Cómo está hecho
 
 - **Primera carga ligera.** La página trae solo el índice de secciones y capítulos (17 KB). Cada capítulo es un archivo aparte que se descarga al abrirlo (el más grande, el 84, pesa 44 KB comprimido).

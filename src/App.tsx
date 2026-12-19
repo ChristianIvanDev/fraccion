@@ -7,6 +7,7 @@ import { cargarIndice, type IndiceTarifa } from './core/datos';
 import { escribirRuta, leerRuta, type Ruta } from './core/ruta';
 import { usarBuscador } from './core/usarBuscador';
 import { fechaLarga } from './components/formato';
+import { Aviso, abrirDescargo } from './components/Aviso';
 
 function usarRuta(): [Ruta, (r: Ruta, reemplazar?: boolean) => void] {
   const [ruta, setRuta] = useState(() => leerRuta(window.location.hash));
@@ -172,7 +173,11 @@ export function App() {
         </p>
         <p>
           Consulta informativa: lo que obliga es lo publicado en el Diario Oficial de la Federación. Fracción no guarda nada de lo que
-          buscas: todo corre en tu navegador.{' '}
+          buscas: todo corre en tu navegador. Los datos pueden tener errores o estar desactualizados:{' '}
+          <button type="button" className="enlace-descargo" onClick={abrirDescargo}>
+            descargo de responsabilidad
+          </button>
+          .{' '}
           <a href="https://github.com/ChristianIvanDev/fraccion" target="_blank" rel="noopener noreferrer">
             Código
           </a>{' '}
@@ -181,13 +186,22 @@ export function App() {
         <details className="privacidad">
           <summary>Aviso de privacidad</summary>
           <p>
-            Fracción no recaba datos personales: no tiene cuentas, formularios, cookies ni analítica, y no guarda lo que buscas. Las
+            Fracción no recaba datos personales: no tiene cuentas, formularios, cookies ni analítica, y no guarda lo que buscas; solo recuerda, en tu propio navegador, la fecha en que aceptaste el descargo de responsabilidad. Las
             búsquedas se resuelven en tu propio navegador con los datos que el sitio descarga de su mismo servidor (GitHub Pages, que
             registra las visitas como cualquier servidor web). Como no hay datos tuyos, no hay nada que consultar, corregir o borrar para
             ejercer los derechos ARCO. El botón de Arancel solo abre otro sitio con la fracción en el enlace.
           </p>
         </details>
       </footer>
+      <Aviso
+        clave="fraccion:descargo:v1"
+        nombre="Fracción"
+        fuenteOficial="el Diario Oficial de la Federación, el SNICE, tu agente aduanal o la autoridad aduanera"
+        especificos={[
+          <><strong>Los datos vienen de archivos públicos de la Secretaría de Economía</strong> y pueden no reflejar el último decreto, un acuerdo nuevo ni una regulación que cambió.</>,
+          <><strong>Fracción no clasifica mercancías.</strong> Encontrar una fracción por su descripción no significa que sea la correcta para tu producto; la clasificación arancelaria es responsabilidad de quien importa o exporta.</>,
+        ]}
+      />
     </div>
   );
 }
