@@ -5,7 +5,9 @@
  * con cada partida como [descripción, fracción, valor, tasa IGI, preferencial, tasa IEPS, IVA].
  * Aquí se arma una simulación nueva con una sola partida: la fracción y su arancel ya puestos.
  */
-export const URL_ARANCEL = 'https://christianivandev.github.io/arancel/';
+// Arancel se publica junto a Fracción, así que se enlaza como carpeta vecina; en la raíz (desarrollo) no hay vecina.
+const BASE = import.meta.env.BASE_URL;
+export const URL_ARANCEL = BASE === '/' ? 'https://christianivandev.github.io/arancel/' : `${BASE}../arancel/`;
 
 function aBase64Url(texto: string): string {
   const bytes = new TextEncoder().encode(texto);
