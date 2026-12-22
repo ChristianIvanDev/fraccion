@@ -9,18 +9,31 @@ import { usarBuscador } from './core/usarBuscador';
 import { fechaLarga } from './components/formato';
 import { Aviso, abrirDescargo } from './components/Aviso';
 
+/**
+ * Dentro de una suite con datos de clientes (servida en /m/…), lo que se busca no se escribe en la
+ * dirección, para que no quede en el historial: va en el estado de la entrada, y «atrás» lo recupera.
+ */
+const EN_SUITE = import.meta.env.BASE_URL.startsWith('/m/');
+
+function rutaActual(): Ruta {
+  const consulta: unknown = EN_SUITE ? history.state?.consulta : undefined;
+  return typeof consulta === 'string' ? { vista: 'buscar', consulta } : leerRuta(window.location.hash);
+}
+
 function usarRuta(): [Ruta, (r: Ruta, reemplazar?: boolean) => void] {
-  const [ruta, setRuta] = useState(() => leerRuta(window.location.hash));
+  const [ruta, setRuta] = useState(rutaActual);
   useEffect(() => {
-    const alCambiar = () => setRuta(leerRuta(window.location.hash));
+    const alCambiar = () => setRuta(rutaActual());
     window.addEventListener('hashchange', alCambiar);
     return () => window.removeEventListener('hashchange', alCambiar);
   }, []);
   const ir = (r: Ruta, reemplazar = false) => {
-    const hash = escribirRuta(r);
-    if (hash === window.location.hash) return;
-    if (reemplazar) history.replaceState(null, '', hash);
-    else history.pushState(null, '', hash);
+    const oculta = EN_SUITE && r.vista === 'buscar';
+    const hash = oculta ? '#/buscar' : escribirRuta(r);
+    if (!oculta && hash === window.location.hash) return;
+    const estado = oculta ? { consulta: r.consulta } : null;
+    if (reemplazar) history.replaceState(estado, '', hash);
+    else history.pushState(estado, '', hash);
     setRuta(r);
   };
   return [ruta, ir];
@@ -189,7 +202,7 @@ export function App() {
             Fracción no recaba datos personales: no tiene cuentas, formularios, cookies ni analítica, y no guarda lo que buscas; solo recuerda, en tu propio navegador, la fecha en que aceptaste el descargo de responsabilidad. Las
             búsquedas se resuelven en tu propio navegador con los datos que el sitio descarga de su mismo servidor (GitHub Pages, que
             registra las visitas como cualquier servidor web). Como no hay datos tuyos, no hay nada que consultar, corregir o borrar para
-            ejercer los derechos ARCO. El botón de Arancel solo abre otro sitio con la fracción en el enlace.
+            ejercer los derechos ARCO. El botón de Arancel solo abre ese simulador con la fracción en el enlace.
           </p>
         </details>
       </footer>
