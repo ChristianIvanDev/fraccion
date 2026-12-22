@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Fracción
 
 **Buscador de la Tarifa de la LIGIE (TIGIE) de México.** Escribe «café tostado» o «8471.30» y en un momento tienes la fracción arancelaria con su NICO, unidad de medida, arancel de importación y de exportación, y las regulaciones y programas que le aplican, con un enlace propio para compartirla.
