@@ -200,7 +200,7 @@ export function App() {
           <summary>Aviso de privacidad</summary>
           <p>
             Fracción no recaba datos personales: no tiene cuentas, formularios, cookies ni analítica, y no guarda lo que buscas; solo recuerda, en tu propio navegador, la fecha en que aceptaste el descargo de responsabilidad. Las
-            búsquedas se resuelven en tu propio navegador con los datos que el sitio descarga de su mismo servidor (GitHub Pages, que
+            búsquedas se resuelven en tu propio navegador con los datos que el sitio descarga de su mismo servidor ({EN_SUITE ? 'el alojamiento del sitio' : 'GitHub Pages'}, que
             registra las visitas como cualquier servidor web). Como no hay datos tuyos, no hay nada que consultar, corregir o borrar para
             ejercer los derechos ARCO. El botón de Arancel solo abre ese simulador con la fracción en el enlace.
           </p>
